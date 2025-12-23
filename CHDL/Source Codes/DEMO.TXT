@@ -1,0 +1,208 @@
+#include<chdl.h>
+
+void drawor(int,int,int,int,int,int);
+void drawxor(int,int,int,int,int,int);
+void drawand(int,int,int,int,int,int);
+int orx(int,int);
+int ory(int,int);
+int xorx(int,int);
+int xory(int,int);
+int andx(int,int);
+int andy(int,int);
+void equation();
+int ycoordinate(char) ;
+
+
+main()
+   {
+       graphics();
+       setcolor(0);
+       strcpy(ch[0],"(a^b^c).(d+e+f)");
+       postfix();
+       strcpy(ch[0],ch[1]);
+       equation();
+       // drawand(100,100,50,50,50,150);
+   }
+
+void equation()
+{
+	  R[7] = 40;
+	  Stack s;
+	  R[0] = 0;
+	  int x1,y1,x2,y2,x,y;
+
+   while ( ch[0][R[0]] != '\0' )
+    {
+       if( isoperand() )
+       {
+	  x1=60;
+	  y1=ycoordinate(ch[0][R[0]]);
+	  s.push(x1);
+	  s.push(y1);
+       }
+       if( isoperator() )
+       {
+       y2=s.pop();
+       x2=s.pop();
+       y1=s.pop();
+       x1=s.pop();
+
+
+	     if(x1>x2)  x=x1+40;
+	     else x=x2+40;
+       y=(y1+y2)/2;
+
+	     if(ch[0][R[0]]=='+')
+		 {
+		  drawor(x,y,x1,y1,x2,y2);
+		  s.push(orx(x,y));
+		  s.push(ory(x,y));
+		 }
+
+
+	     if(ch[0][R[0]] == '^' )
+		 {
+		  drawxor(x,y,x1,y1,x2,y2);
+		  s.push(xorx(x,y));
+		  s.push(xory(x,y));
+		 }
+
+
+	     if(ch[0][R[0]]=='.')
+		 {
+		  drawand(x,y,x1,y1,x2,y2);
+		  s.push(andx(x,y));
+		  s.push(andy(x,y));
+		 }
+
+
+       }
+       R[0]++;
+       }
+   }
+   int ycoordinate(char ch)
+	  {
+	   if(ch=='a') return(60);
+	   if(ch=='b') return(100);
+	   if(ch=='c') return(140);
+	   if(ch=='d') return(180);
+	   if(ch=='e') return(220);
+	   if(ch=='f') return(260);
+	   if(ch=='g') return(300);
+	   if(ch=='h') return(340);
+	   if(ch=='i') return(380);
+	   if(ch=='j') return(420);
+	   if(ch=='k') return(480);
+	   if(ch=='l') return(520);
+	   if(ch=='m') return(560);
+	   if(ch=='n') return(600);
+	   if(ch=='o') return(640);
+	   if(ch=='p') return(680);
+	  }
+    void drawor(int x,int y,int x1,int y1,int x2,int y2)
+    {
+     line(x-10,y-8,x+5,y-8);
+    line(x-10,y+8,x+5,y+8);
+    line(x-10,y+8,x-5,y+2);
+    line(x-10,y-8,x-5,y-2);
+    line(x+5,y-8,x+13,y);
+    line(x+5,y+8,x+13,y);
+    line(x-6,y+3,x-16,y+3);
+    line(x-6,y-3,x-16,y-3);
+    line(x-5,y-2,x-5,y+2);
+    line(x+13,y,x+18,y);
+  //to connect with x1,y1 and x2,y2
+    line(x-16,y-3,(x-16+x1)/2,y-3);
+    line((x-16+x1)/2,y-3,(x-16+x1)/2,y1);
+    line((x-16+x1)/2,y1,x1,y1);
+
+    line(x-16,y+3,(x-16+x2)/2,y+3);
+    line((x-16+x2)/2,y+3,(x-16+x2)/2,y2);
+    line((x-16+x2)/2,y2,x2,y2);
+
+
+
+    }
+    void drawxor(int x,int y,int x1,int y1,int x2,int y2)
+    {
+       line(x-10,y-8,x+5,y-8);
+    line(x-10,y+8,x+5,y+8);
+    line(x-10,y+8,x-6,y+2);
+    line(x-10,y-8,x-6,y-2);
+    line(x+5,y-8,x+13,y);
+    line(x+5,y+8,x+13,y);
+   line(x-15,y-8,x-11,y-3);
+   line(x-15,y+8,x-11,y+3);
+   line(x-11,y-3,x-11,y+3);
+   line(x-11,y-3,x-18,y-3);
+   line(x-11,y+3,x-18,y+3);
+       line(x-6,y-2,x-6,y+2);
+    line(x+12,y,x+18,y);
+    //to connect with x1,y1 and x2,y2
+    line(x-16,y-3,(x-16+x1)/2,y-3);
+    line((x-16+x1)/2,y-3,(x-16+x1)/2,y1);
+    line((x-16+x1)/2,y1,x1,y1);
+
+    line(x-16,y+3,(x-16+x2)/2,y+3);
+    line((x-16+x2)/2,y+3,(x-16+x2)/2,y2);
+    line((x-16+x2)/2,y2,x2,y2);
+
+
+    }
+   void drawand(int x,int y,int x1,int y1,int x2,int y2)
+   {
+   line(x-5,y-8,x+4,y-8);
+    line(x-5,y+8,x+4,y+8);
+   line(x-5,y+8,x-5,y-8);
+   line(x-5,y-4,x-12,y-4);
+   line(x-5,y+4,x-12,y+4);
+   line(x+5,y-8,x+12,y-5);
+    line(x+5,y+8,x+12,y+5);
+    line(x+12,y-5,x+12,y+5);
+     line(x+12,y,x+18,y);
+
+    //to connect with x1,y1 and x2,y2
+
+    line(x-12,y-4,(x-12+x1)/2,y-4);
+    line((x-12+x1)/2,y-4,(x-12+x1)/2,y1);
+    line((x-12+x1)/2,y1,x1,y1);
+
+    line(x-12,y+4,(x-12+x2)/2,y+4);
+    line((x-12+x2)/2,y+4,(x-12+x2)/2,y2);
+    line((x-12+x2)/2,y2,x2,y2);
+
+
+
+   }
+
+    int orx(int x,int y)
+     {
+      x=x+18;
+      return(x);
+     }
+
+     int ory(int x,int y)
+     {
+     return(y);
+     }
+
+      int xorx(int x,int y)
+     {
+      x=x+18;
+      return(x);
+     }
+
+     int xory(int x,int y)
+     {
+     return(y);
+     }
+      int andx(int x,int y)
+     {
+      x=x+18;
+      return(x);
+     }
+
+     int andy(int x,int y)
+     {
+     return(y);
+     }

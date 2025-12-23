@@ -1,0 +1,227 @@
+<html>
+<head>
+<title>SCHEMATIC DESIGNER</title>
+</head>
+<body>
+<a name = "0">
+<img src = "logo.gif" align = "right" >
+<br>
+<br>
+<br>
+<h1 align = "center"><font color="blue"> SCHEMATIC DESIGNER</font> </h1>
+<hr>
+<br>
+Schemtic designer is a simple yet powerful Digital Simulator. It allows the user to design and simulate digital circuits using the basic components available.
+<br>
+<h4> LINKS </h4>
+<u1 type = "square" >
+<a href = "#1" > <li> Interface                     </li></a>
+<a href = "#2" > <li> Design Tools           </li></a>
+<a href = "#3" > <li> Simulating Tools            </li></a>
+<a href = "#4" > <li> Display Tools               </li></a>
+<a href = "#5" > <li>Saving and Retrieving Circuits </li></a>
+</u1>
+<hr>
+</a>
+<a name = "1">
+<h2 align = "center"><font color="blue"> INTERFACE </font></h1>
+<br>
+<img src = "interface.jpg">
+<br><br>
+<p align="justify">The interface includes an assortment of <b>Menus, Toolbars, windows, </b>and other tools that help to create <b>Digital Circuits</b> as quickly and as easily as possible.The empty space below the toolbars is the <b>Workspace</b>. This is the working space where the circuits are drawn. <b>Status bar</b> present at the bottom of the window displays the status of the action performed. There is an indication of <b>Memory</b> used by the user at the right bottom of the window. </p>
+<hr>
+<h3><font color="blue">Menu buttons:</font></h3>
+<img src = "menu.jpg" align="center" >
+
+<h4>File Menu</h4>
+<img src = "filemenu.jpg" align="center" ><br><br>
+<b>New:</b> Opens a new workspace for designing and simulating the circuits.<br>
+<b>Open:</b> Opens an existing (.cir ) file.<br>
+<b>Save:</b> Saves the circuit designed as (.cir) file.<br>
+<b>Save as :</b> Saves the circuit designed as (.cir) file which can be included as a component in other (.cir) files.<br>
+<b>Exit:</b> Exits from the Schematic designer. <br>
+
+<h4>Insert Menu</h4>
+<img src = "insertmenu.jpg" align="center" ><br><br>
+<b>Gates:</b> Any of the Gates (Not, Or, Nor, And, Nand, Ex-or, Ex-nor, Buffers ) can be inserted into the workspace.  <br>
+<b>SR:</b>  Any of the types ( Latch, positive triggered, negative triggered) of <b>SR Flipflop</b>  can be inserted into the workspace.  <br>
+<b>D:</b>    Any of the types ( Latch, positive triggered, negative triggered) of <b>D Flipflop</b>  can be inserted into the workspace.  <br>
+<b>JK:</b>   Any of the types ( Latch, positive triggered, negative triggered) of <b>JK Flipflop</b>  can be inserted into the workspace.  <br>
+<b>T:</b>    Any of the types ( Latch, positive triggered, negative triggered) of <b>T Flipflop</b>  can be inserted into the workspace.  <br>
+
+<h4>Option Menu</h4>
+<img src = "optionmenu.jpg" align="center" ><br><br>
+<b>Simulate:</b> Simulates the designed circuit. User is provided with basic simulation tools as he clicks this item. <br>
+<b>Report:</b>  Genereates a report for the designed circuit.<br>
+<b>Implement:</b> Generates a Hex file which is downloaded to a developer kit<br>
+<b>Refresh :</b>  Refreshes the workspace. <br><hr>
+
+
+<h3><font color="blue">Fan-in of Gates: </font> </h3> 
+<img src = "fanin.jpg"><br><br>
+<br><p align="justify">The fan-in of gates can be set by selecting any of the options (2,3,4,8) from the <b>Drop down list box</b> avilable at the top right corner of the window.</p><hr>
+
+
+<h3><font color="blue">Toolbars:</font> </h3>
+<h4>Design Tools</h4> 
+<img src = "toolbar1.jpg"><br>
+<h4>Simulation Tools</h4> 
+<img src = "toolbar2.jpg"><br>
+
+<br>
+<a href = "#0"> TOP </a>
+<hr>
+</a>
+
+<a name = "2">
+<h2 align = "center"><font color="blue"> DESIGN TOOLS</font></h2>
+<br>
+<h3> Creating circuits:</h3>
+
+<h4> To add pre-defined Components: </h4>
+<p align="justify">
+<ul>
+<li> Single click the icon representing the component (Gate, Flipflop)  <img src = "comp1.jpg"><br>
+<li> A listbox appears representing the types of that component. eg: a list of gates like nor, or and nand and so on appears as <b> Gate </b> icon is clicked.<br>
+<li> Select any of those types by left clicking the mouse so that the mouse pointer changes to a IC form of pointer.<br>
+<li> Place the selected gates or flipflops in the workspace.<br>
+<li> Every left click places a new component of similar type.<br>
+<li> Right click to end the insertion of gates and flipflops.   <br> </ul></P>
+
+
+<h4> To add Components from Library: </h4>
+<p align="justify">
+<ul>
+<li> Single click the icon representing the component. <img src = "comp2.jpg"><br> 
+<li> A dialog-box appears with two <b>Drop down list boxes</b> and a <b> OK </b> command button. <br>
+<li> Select any of the classes (MUX, Comparator, Shift reg) from <b> CLASS </b> listbox.<br>
+<li> Select any of the types (4 to 1, 2 to 1, 8 to 3)  from <b> TYPE </b> listbox if MUX is the selected class.<br>
+<li> Single click the ok button<br>
+<li> IC form of pointer allows the user to place the selected component in the workspace.   <br> 
+<li> Right click to end the insertion of components.  <br>  </ul></P>
+
+<h4> To add i/p & o/p Components: </h4>
+<p align="justify">
+<ul>
+<li> Single click the icon representing the component. <img src = "comp3.jpg"><br> 
+<li> Similar steps of adding a component are followed to add i/p ,o/p components.  <br> </ul></P>
+
+<h4> To Move or delete the component: </h4>
+<p align="justify">
+<ul>
+<li> Every component placed in the workspace can be <b>moved</b> to different place by just clicking and draging the required component. <br> 
+<li> Every component placed in the workspace can be <b>deleted</b> by  just right-clicking and selecting the DELETE option. <br>   <br> </ul></P>
+
+<h4> To Change the Properties: </h4>
+<p align="justify">
+<ul>
+<li> Right click the required component whose properties are to be changed. <br> 
+<li> A dialog-box appears with two <b>Drop down list boxes</b> and a <b> OK </b> command button. <br>
+<li> Select any of the components (And, Nor, Or etc) from the<b> CHANGE TO </b> listbox.<br>
+<li> Select any of the types (2,3,4,8)  from <b> TYPE </b> listbox if GATES are the selected. <br>
+<li> Single click the ok button<br>  
+<li> Hence the selected component changes to the required component.<br>  </ul></P>
+
+<h4> To make Connenctions: </h4>
+<p align="justify">
+<ul>
+<li> Single click the icon representing the wire. <img src = "comp4.jpg"><br>
+<li> Mouse pointer changes to a pen form of pointer.<br>
+<li> Move the mouse over the i/p pins of component (predefined,Userdefined, o/p) to get them highlightened and then single-click the selected pin. <br>
+<li> Click an output pin of any other component to establish a connention b/w the two components.<br>
+<li> Thus a connention is made. Right click to end making connentions.   <br> </ul></P>
+
+<br>
+<a href = "#0"> TOP </a>
+<hr>
+</a>
+
+<a name = "3">
+<h2 align = "center"><font color="blue"> SIMULATING TOOLS </font></h2>
+<br>
+<p align="justify">
+Single click the Simulate <img src = "comp5.jpg"> icon to enter into the simulation. Once the User does it, he is provided with some of the simulation tools. <img src = "toolbar2.jpg"> <br><br>
+<i> Note: NO input pins of the components should be kept floated.</i>
+</p>
+
+<h4> To set logics for i/p Components : </h4>
+<p align="justify">
+<ul>
+<li> Right click the required i/p component.<br>
+<li> A <b>pop-up menu</b> with <b>Force to</b> and <b>Clock</b> option appears.<br>
+<li> Select any of the logics <b>(logic 1, logic 0, high impedence, Unknown)</b> from the sub-menu that appears to <b>FORCE TO</b> option.  <br>
+<li> Thus the required logic is set for the given i/p component.   <br>  </ul></P>
+
+
+
+<h4> To set i/p component as CLOCK: </h4>
+<p align="justify">
+<ul>
+<li> Right click the required i/p component.<br>
+<li> A <b>pop-up menu</b> with <b>Force to</b> and <b>Clock</b> option appears.<br>
+<li> Select the <b> Clock option</b> from the pop-up menu.  <br>
+<li> A dialog box appears with <b>Period  and  Initial value</b> option   <br>  
+<li> Enter appropriate values in the Period and inital value <b>TEXTBOXES</b> and finally  click OK button.  <br>  
+</ul></P>
+
+<h4> Run button: </h4><img src = "comp6.jpg"><br>
+<p align="justify"> Runs the simulation for single cycle. </P>
+
+<h4> Run for button: </h4><img src = "comp7.jpg"><br>
+<p align="justify"> 
+<ul>
+<li> Runs the simulation for any given cycles. <br>
+<li> Single clicking this button opens a <b>dialog box</b> with <b> Run For</b> textbox  <br>
+<li> Enter the approprite value and finally click <b>OK</b> button. <br> </ul> </P>
+
+
+<h4> Concurrent/Sequential flow: </h4><img src = "comp8.jpg"><br>
+<p align="justify"> 
+<ul>
+<li> Simulates the circuit in two different flows. <br>
+<li> Single click this button to switch from one mode to other. (i.e) If its in sequential flow mode, it switches over to concurrent flow mode and vice versa.   <br>
+<li> By default, its in sequential flow mode. <br> </ul> </P>
+
+<h4> Picture Viewer</h4><img src = "comp9.jpg"><br>
+<p align="justify"> 
+<ul>
+<li> Waveforms at the o/p components can be studied/observed Using <b>Picture viewer</b> <br>
+<li> Single clicking this button, opens the <b>Picture viewer</b> displaying the waveforms of first 16 i/ps.  <br>
+<li> If waveforms of more than 16 i/ps are to be realised, then <b>picture viewer[2]</b> appears in the list box of this button. <br> 
+<li> Therefore there is no limit for the creating i/p components. <br> </ul> </P>
+<br>
+<a href = "#0"> TOP </a>
+<hr>
+</a>
+
+<a name = "4">
+<h2 align = "center"><font color="blue"> DISPLAY  TOOLS </font></h2>
+<br>
+<h4>LED:</h4><img src = "comp12.jpg">
+<h4>7-segment:</h4><img src = "comp11.jpg">
+<h4>Hex display:</h4><img src = "comp10.jpg">
+<br>
+<a href = "#0"> TOP </a>
+<hr>
+</a>
+
+
+<a name = "5">
+<h2 align = "center"><font color="blue"> SAVING AND RETRIEVING CIRCUITS </font></h2>
+<br>
+<dl>
+<dt><b>Saving Circuits</b></dt>
+<dd>The circuit created can be saved to the disk and retrieved later. This is done by clicking the <i>Save button</i>. The name under which the circuit is to be stored is entered in the textbox. If a file containing the name already exists, a message is displayed. And the user has the options of either overwriting the file or saving the circuit under a different name. The circuit is thus saved under the name given. </dd>
+<dt><b>Retrieving Circuits</b></dt>
+<dd>To retrieve a circuit already created, the <i>Open button</i> is clicked. The user is prompted to enter the name of the circuit to be opened. If there exists a file under the given name, the circuit is displayed in the Schematic designer and can be edited. If a file doesnot exist under the given name, a message is displayed asking the user if he wants to open another file or return to the module designer. A circuit is opened if it already exists and its name is given properly. Thus any previously stored file can be retrieved and edited.</dd>
+</dl>
+<br>
+<a href = "#0"> TOP </a>
+<hr>
+</a>
+
+
+
+
+</body>
+</html>

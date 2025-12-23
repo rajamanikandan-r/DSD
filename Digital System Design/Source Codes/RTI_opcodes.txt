@@ -1,0 +1,382 @@
+;-----------------------------------------------------------------------------------------------
+; Name      :- RTI_opcodes.asm
+; Authors   :- Raja Manikandan
+;              Rajiv Gogri
+;	       Siva Prasad
+; Written for 8051 based boards
+; The following subroutines must be included at the end of every .asm file created by Digital 
+; System Design
+;-----------------------------------------------------------------------------------------------
+
+
+; Refresh Function
+; Loads "00h" in locations 00h to 3oh
+
+Refresh:
+	mov R0,#02h;
+	mov R1,#30h;
+clear:
+	mov @R0,#00h;
+	inc R0;
+	djnz R1,clear;
+	mov R0,#00h;
+	mov R1,#00h;
+	ret; 
+
+
+; Load funtion
+; Loads bits in the Bit addressable Area from the External RAM
+; DPTR stores external RAM address
+
+Load:
+	movx A,@dptr
+	JZ load1
+	setb 00h
+load1:
+	inc dptr
+	movx A,@dptr
+	JZ load2
+	setb 01h
+load2:
+	inc dptr
+	movx A,@dptr
+	JZ load3
+	setb 02h
+load3:
+	inc dptr
+	movx A,@dptr
+	JZ load4
+	setb 03h
+load4:
+	inc dptr
+	movx A,@dptr
+	JZ load5
+	setb 04h
+load5:
+	inc dptr
+	movx A,@dptr
+	JZ load6
+	setb 05h
+load6:
+	inc dptr
+	movx A,@dptr
+	JZ load7
+	setb 06h
+load7:
+	inc dptr
+	movx A,@dptr
+	JZ load8
+	setb 07h
+load8:
+	inc dptr
+	movx A,@dptr
+	JZ load9
+	setb 08h
+load9:
+	inc dptr
+	movx A,@dptr
+	JZ loada
+	setb 09h
+loada:
+	inc dptr
+	movx A,@dptr
+	setb 0ah
+	ret           ; Return to Calling Funtion
+
+
+; Store Funtion
+; Stores the bit pattern in the bit addressable area in the external RAM location
+; DPTR stores the External RAM address
+; Uses ctoa funtion to store "FF" or "00" in Accumalator based on "1" or "0" in carry
+
+Store :
+	mov C, 0bh;
+	lcall ctoa;
+	movx @dptr,A;
+	inc dptr;
+	mov C, 0ch;
+	lcall ctoa;
+	movx @dptr,A;
+	inc dptr;
+	mov C, 0dh;
+	lcall ctoa;
+	movx @dptr,A;
+	inc dptr;
+	mov C, 0eh;
+	lcall ctoa;
+	movx @dptr,A;
+	inc dptr;
+	mov C, 0fh;
+	lcall ctoa;
+	movx @dptr,A;
+	inc dptr;
+	mov C, 10h;
+	lcall ctoa;
+	movx @dptr,A;
+	inc dptr;
+	mov C, 11h;
+	lcall ctoa;
+	movx @dptr,A;
+	inc dptr;
+	mov C, 12h;
+	lcall ctoa;
+	movx @dptr,A;
+	inc dptr;
+	mov C, 13h;
+	lcall ctoa;
+	movx @dptr,A;
+	inc dptr;
+	mov C, 14h;
+	lcall ctoa;
+	movx @dptr,A;
+	inc dptr;
+	mov C, 15h;
+	lcall ctoa;
+	movx @dptr,A;
+	ret;             ; Return to Callin funtion
+
+
+; ctoa funtion
+; Stores "FF" in Accumator if carry is set and "00h" if carry is reset
+
+ctoa :
+	jnc move0;
+	mov A, #0ffh;
+	ret;             ; Return to Calling Function
+move0:
+	mov A, #00h;
+	ret;             ; Return to Calling Funtion
+
+
+; OR function
+; Performs logical OR funtion on the Bit patterns
+; Bit 16h - Complement the result
+; Bit 17h - 3 Input
+; Bit 18h - 4 Input
+; Bit 19h - 8 Input
+
+Or :
+	mov C,00h;
+	orl C,01h;
+	jnb 17h, orres;
+	orl C,02h;
+	jnb 18h, orres;
+	orl C,03h;
+	jnb 19h, orres;
+	orl C,04h;
+	orl C,05h;
+	orl C,06h;
+	orl C,07h;
+orres:
+	mov 0bh,C;
+	jnb 16h, orret;
+	cpl 0bh;
+orret:  ret;
+
+; AND function
+; Performs logical AND funtion on the Bit patterns
+; Bit 16h - Complement the result
+; Bit 17h - 3 Input
+; Bit 18h - 4 Input
+; Bit 19h - 8 Input
+
+And:
+	mov C,00h;
+	anl C,01h;
+	jnb 17h, andres;
+	anl C,02h;
+	jnb 18h, andres;
+	anl C,03h;
+	jnb 19h, andres;
+	anl C,04h;
+	anl C,05h;
+	anl C,06h;
+	anl C,07h;
+andres:
+	mov 0bh,C;
+	jnb 16h, andret;
+	cpl 0bh;
+andret:  ret;
+
+; XOR Funtion
+; Performs Logical Exor ( Modulo 2 Addition ) of first 8 bits in bit field
+
+Xor:
+	jnb 00h,xor1;
+	mov 10h,#01h;
+xor1:
+	jnb 01h,xor2;
+	mov 11h,#01h;
+xor2:
+	jnb 02h,xor3;
+	mov 12h,#01h;
+xor3:
+	jnb 03h,xor4;
+	mov 13h,#01h;
+xor4:
+	jnb 04h,xor5;
+	mov 14h,#01h;
+xor5:
+	jnb 05h,xor6;
+	mov 15h,#01h;
+xor6:
+	jnb 06h,xor7;
+	mov 16h,#01h;
+xor7:
+	jnb 07h,xorfun;
+	mov 17h,#01h;
+xorfun:
+	mov A,#00h;
+	mov R0, #01h;
+	mov R1, #08h;
+xoragain:
+	add A,@r0;
+	inc R0;
+	djnz R1, xoragain;
+	mov C,Acc.0;
+	mov 0bh,C;
+	jnb 16h, xorret;
+	cpl 0bh;
+xorret:
+	ret;
+	
+
+
+; Three Input OR funtion
+Or3:
+	setb 17h;
+	lcall Or;
+	ret;
+
+; Four Input OR funtion
+Or4:
+	setb 17h;
+	setb 18h;
+	lcall Or;
+	ret;
+
+; Eight Input OR funtion
+Or8:
+	setb 17h;
+	setb 18h;
+	setb 19h;
+	lcall Or;
+	ret;
+
+; Three Input AND funtion
+And3:
+	setb 17h;
+	lcall And;
+	ret;
+
+; Four Input AND funtion
+And4:
+	setb 17h;
+	setb 18h;
+	lcall And;
+	ret;
+
+; Eight Input AND funtion
+And8:
+	setb 17h;
+	setb 18h;
+	setb 19h;
+	lcall And;
+	ret;
+
+; 3 Input Nor function
+Nor3:
+	setb 16h;
+	lcall Or3;
+	ret;
+
+; 4 Input Nor function
+Nor4:
+	setb 16h;
+	lcall Or4;
+	ret;
+
+; 8 Input Nor function
+Nor8:
+	setb 16h;
+	lcall Or8;
+	ret;
+
+; 3 Input Nand function
+Nand3:
+	setb 16h;
+	lcall And3;
+	ret;
+
+; 4 Input Nand function
+Nand4:
+	setb 16h;
+	lcall And4;
+	ret;
+
+; 8 Input Nand function
+Nand8:
+	setb 16h;
+	lcall And8;
+	ret;
+
+; SR Function
+; Performs SR opertion over the inputs
+
+SR:
+	jnb 02h, srret;
+	jnb 00h, rinp;
+	setb 03h;
+	clr 04h;
+	ret;
+rinp:	
+	jnb 01h, srret;
+	clr 03h;
+	setb 04h;
+srret:	
+	ret;
+
+; D Function
+; Performs D operation over the inputs
+
+D:
+	jnb 02h, dret;
+	mov C,00h;
+	mov 03h,C;
+	cpl C;
+	mov 04h,C;
+dret: 
+	ret;
+
+; JK Function
+; Performs JK operation over the inputs
+
+JK:
+	mov C,00h;
+	anl C,01h;
+	jnb C,jinp;
+	cpl 03h;
+	cpl 04h;
+	ret;
+jinp:
+	jnb 00h,kinp;
+	setb 03h;
+	clr 04h;
+	ret;
+kinp:
+	jnb 01h,jkret;
+	clr 03h;
+	setb 04h;
+jkret:
+	ret;
+
+; T Funtion
+; Performs T operation on inputs
+
+T:
+	jnb 02h,tret;
+	jnb 00h,tret;
+	cpl 03h;
+	cpl 04h;
+tret:
+	ret;
